@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnPY</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <h1>LEARN<span>PY</span></h1>
+    <div class="sub">Apprenez python en vous amusant avec EMMANUELLA</div>
+  </div>
+  <div class="top-right">
+    <div class="currency"><i class="bi bi-gem"></i> <span id="points">0</span></div>
+    <button class="nav-btn" onclick="toggleTheme()" title="Mode clair/sombre"><i class="bi" id="theme-icon"></i></button>
+    <button class="nav-btn" onclick="showScreen('screen-shop')"><i class="bi bi-shop"></i></button>
+    <button class="nav-btn" onclick="showScreen('screen-profile')"><i class="bi bi-person-circle"></i></button>
+  </div>
+</div>
+
+<!-- CARTE DES NIVEAUX -->
+<div id="screen-map" class="screen">
+  <div class="panel-title"><i class="bi bi-map"></i> Niveaux</div>
+  <div id="level-list"></div>
+</div>
+
+<!-- INTRODUCTION DU NIVEAU -->
+<div id="screen-intro" class="screen" style="display:none;">
+  <button class="back-btn" data-target="screen-map"><i class="bi bi-arrow-left"></i> Carte des niveaux</button>
+
+  <div class="room-card">
+    <div class="room-head">
+      <h2 id="intro-title">Niveau</h2>
+    </div>
+    <div class="intro-container">
+      <div id="intro-video" class="intro-video">
+        <iframe id="youtube-player" width="100%" height="315" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div id="intro-description" class="intro-description"></div>
+      <button class="start-btn" onclick="startQuiz()"><i class="bi bi-play"></i> Commencer les questions</button>
+    </div>
+  </div>
+</div>
+
+<!-- DÉFI -->
+<div id="screen-quiz" class="screen" style="display:none;">
+  <button class="back-btn" data-target="screen-map"><i class="bi bi-arrow-left"></i> Carte des niveaux</button>
+
+  <div class="room-card">
+    <div class="room-head">
+      <h2 id="quiz-title">Niveau</h2>
+      <div class="badge" id="quiz-progress">0 / 5</div>
+    </div>
+    <div id="quiz-code"></div>
+    <div id="quiz-question"></div>
+    <div class="answers" id="quiz-answers"></div>
+    <div id="feedback-container">
+      <div id="feedback"></div>
+    </div>
+    <div class="quiz-navigation">
+      <button id="prev-question-btn" class="nav-quiz-btn" onclick="goToPreviousQuestion()" style="display:none;">
+        <i class="bi bi-chevron-left"></i> Précédent
+      </button>
+      <button id="next-question-btn" class="nav-quiz-btn" onclick="goToNextQuestion()" style="display:none;">
+        Suivant <i class="bi bi-chevron-right"></i>
+      </button>
+      <button id="complete-level-btn" class="nav-quiz-btn" onclick="completeLevel()" style="display:none; background: var(--accent2); color: var(--bg);">
+        <i class="bi bi-check-circle"></i> Terminer le niveau
+      </button>
+    </div>
+  </div>
+</div>
+
+<!--  SHOP -->
+<div id="screen-shop" class="screen" style="display:none;">
+  <button class="back-btn" data-target="screen-map"><i class="bi bi-arrow-left"></i> Carte des niveaux</button>
+
+  <div class="room-card">
+    <div class="room-head">
+      <h2>Boutique</h2>
+      <div class="currency" style="margin:0;"><i class="bi bi-gem"></i> <span id="shop-points">0</span></div>
+    </div>
+
+    <div class="shop-tabs">
+      <button class="tab-btn active" data-tab="themes"><i class="bi bi-palette"></i> Thèmes</button>
+      <button class="tab-btn" data-tab="effects"><i class="bi bi-stars"></i> Effets</button>
+      <button class="tab-btn" data-tab="titles"><i class="bi bi-award"></i> Titres</button>
+    </div>
+
+    <div id="shop-content" class="shop-grid"></div>
+  </div>
+</div>
+
+<!-- PROFIL -->
+<div id="screen-profile" class="screen" style="display:none;">
+  <button class="back-btn" data-target="screen-map"><i class="bi bi-arrow-left"></i> Carte des niveaux</button>
+
+  <div class="room-card">
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <i id="profile-icon" class="bi bi-person-circle"></i>
+      </div>
+      <div class="profile-info">
+        <h2 id="profile-username">Joueur</h2>
+        <div id="profile-title" class="profile-title">Sans titre</div>
+        <div class="profile-stats">
+          <div><i class="bi bi-cup"></i> <span id="stat-levels">0</span>/<span id="stat-total">0</span> niveaux</div>
+          <div><i class="bi bi-fire"></i> <span id="stat-badges">0</span> badges</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-section">
+      <div class="panel-title"><i class="bi bi-award"></i> Badges débloqués</div>
+      <div id="badges-list" class="badges-grid"></div>
+    </div>
+
+    <div class="profile-section">
+      <div class="panel-title"><i class="bi bi-sparkles"></i> Améliorations actives</div>
+      <div id="upgrades-active" class="upgrades-list"></div>
+    </div>
+
+    <div class="profile-section">
+      <button class="reset-btn" onclick="confirmReset()"><i class="bi bi-arrow-clockwise"></i> Recommencer à 0</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Choix pour niveau terminé -->
+<div id="modal-level-choice" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Que voulez-vous faire ?</h3>
+    <p id="modal-level-name"></p>
+    <div class="modal-buttons">
+      <button class="modal-btn modal-primary" onclick="viewPreviousAnswers()">
+        <i class="bi bi-eye"></i> Voir mes réponses
+      </button>
+      <button class="modal-btn modal-secondary" onclick="restartLevel()">
+        <i class="bi bi-arrow-repeat"></i> Rejouer le niveau
+      </button>
+      <button class="modal-btn modal-cancel" onclick="closeModal()">
+        <i class="bi bi-x"></i> Annuler
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Confirmation reset -->
+<div id="modal-reset-confirm" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3> Recommencer à 0 ?</h3>
+    <p>Cela effacera tout votre progrès. Êtes-vous sûr ?</p>
+    <div class="modal-buttons">
+      <button class="modal-btn modal-danger" onclick="resetGame()">
+        <i class="bi bi-trash"></i> Oui, réinitialiser
+      </button>
+      <button class="modal-btn modal-cancel" onclick="closeModal()">
+        <i class="bi bi-x"></i> Annuler
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="data/levels.js"></script>
+<!-- Configuration et état global -->
+<script src="js/config.js"></script>
+<!-- Modules de fonctionnalités -->
+<script src="js/modules/storage.js"></script>
+<script src="js/modules/badges.js"></script>
+<script src="js/modules/effects.js"></script>
+<script src="js/modules/quiz.js"></script>
+<script src="js/modules/shop.js"></script>
+<script src="js/modules/profile.js"></script>
+<!-- Utilitaires et initialisation -->
+<script src="js/utils/helpers.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
