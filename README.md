@@ -48,23 +48,3 @@ main.js (initialisation)
 4. **js/utils/helpers.js** - Utilitaires
 5. **js/main.js** - Initialisation générale
 
-## Que faire maintenant
-
-Si tu veux ajouter une nouvelle fonctionnalité :
-
-- **Nouvelle mécanique de quiz** → modifier `js/modules/quiz.js`
-- **Nouveaux badges** → ajouter dans `js/config.js` et gérer dans `js/modules/badges.js`
-- **Nouveaux effets visuels** → ajouter dans `js/modules/effects.js`
-- **Nouvelle page/écran** → créer un nouveau module dans `js/modules/`
-- **Styles généraux** → modifier `css/style.css`
-- **Nouvelles fonctions utilitaires** → ajouter dans `js/utils/helpers.js`
-
-## Ancien fichier
-
-`game.js` contient l'ancien code monolithique. Tu peux le supprimer après vérification que tout fonctionne correctement.
-
-## Vérifier que ça marche
-
-1. Ouvre `index.html` dans le navigateur
-2. Regarde la console pour les erreurs (F12 → Console)
-3. Teste les fonctionnalités : niveaux, shop, profil, badges
