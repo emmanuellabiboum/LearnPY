@@ -45,7 +45,7 @@ let unlockedLevels = 1;
 let correctAnswersStreak = 0;
 let questionCount = 0;
 let unlockedItems = 0;
-let answersHistory = []; // Historique des réponses pour navigation
+let allAnswersHistory = {}; // Historique des réponses pour navigation
 
 let userProfile = {
   username: null,  // Sera généré à la première sauvegarde

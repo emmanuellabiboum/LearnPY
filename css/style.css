@@ -11,7 +11,7 @@
   --accent3: #ffd166;
 }
 
-/* MODE CLAIR */
+/* mode clair */
 body.light-mode {
   --bg: #f5f5f5;
   --panel: #ffffff;
@@ -95,7 +95,7 @@ h1 span{ color: var(--accent); }
 .back-btn:hover{ border-color: var(--accent2); color: var(--accent2); }
 .back-btn i{ margin-right: 6px; }
 
-/* ---- LEVEL MAP ---- */
+/* carte niveau */
 .panel-title{
   font-size: 12px;
   letter-spacing: 3px;

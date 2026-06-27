@@ -5,10 +5,10 @@ const LEVELS = [
     desc: "Introduction à Python et print()",
     icon: "bi-1-circle",
     intro: {
-      source: "CS50",
-    videoUrl: "https://www.youtube.com/embed/nLRL_NcnK-4",
-    title: "Introduction à Python"
-  },
+      source: "Dave Gray",
+      videoId: "BGSnj1ny_7g",
+      title: "Introduction à Python"
+    },
     reward: { id:'star1', icon:'bi-star', name:'Première étoile', cost:0 },
     questions: [
       {
@@ -60,10 +60,10 @@ const LEVELS = [
     desc: "Affectation et création de variables",
     icon: "bi-2-circle",
     intro: {
-      source: "OpenClassrooms",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Variables Python"
-  },
+      source: "Programming with Mosh",
+      videoId: "cQT33yu9pY8",
+      title: "Variables Python"
+    },
     reward: { id:'var1', icon:'bi-box', name:'Boîte 1', cost:0 },
     questions: [
       {
@@ -95,7 +95,7 @@ const LEVELS = [
         question: "Résultat ?",
         answers: ["7", "3", "x", "Erreur"],
         correct: 1,
-        explanation: "Super ! D'abord y reçoit 3 (la valeur de x). Puis x change à 7. Mais y garde 3 !", 
+        explanation: "Super ! D'abord y reçoit 3 (la valeur de x). Puis x change à 7. Mais y garde 3 !",
         wrongExplanation: "Attention : quand on change x après, y ne change pas. y a reçu 3 et garde cette valeur."
       },
       {
@@ -115,10 +115,10 @@ const LEVELS = [
     desc: "int, float, str, bool et type()",
     icon: "bi-3-circle",
     intro: {
-       source: "OpenClassrooms",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Types de données"
-  },
+      source: "Dave Gray",
+      videoId: "KeA39II7AO8",
+      title: "Types de données Python"
+    },
     reward: { id:'type1', icon:'bi-layers', name:'Couche type', cost:0 },
     questions: [
       {
@@ -170,11 +170,10 @@ const LEVELS = [
     desc: "+, -, *, /, //, %, **",
     icon: "bi-calculator",
     intro: {
-      source: "OpenClassrooms",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Opérateurs"
-  },
-
+      source: "Bro Code",
+      videoId: "jtu9hIjzQc4",
+      title: "Opérateurs arithmétiques Python"
+    },
     reward: { id:'op1', icon:'bi-plus-square', name:'Calculatrice', cost:0 },
     questions: [
       {
@@ -226,10 +225,10 @@ const LEVELS = [
     desc: "print() avec f-strings",
     icon: "bi-5-circle",
     intro: {
-      source: "freeCodeCamp",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "f-strings"
-  },
+      source: "Dave Gray",
+      videoId: "ktOOKv6XJ7U",
+      title: "f-strings Python"
+    },
     reward: { id:'print1', icon:'bi-printer', name:'Imprimante', cost:0 },
     questions: [
       {
@@ -281,10 +280,10 @@ const LEVELS = [
     desc: "==, !=, <, >, <=, >=, and, or, not",
     icon: "bi-6-circle",
     intro: {
-      source: "freeCodeCamp",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Comparaisons"
-  },
+      source: "Bro Code",
+      videoId: "kaPlDy1wxFk",
+      title: "Opérateurs de comparaison Python"
+    },
     reward: { id:'cmp1', icon:'bi-check2', name:'Validation', cost:0 },
     questions: [
       {
@@ -336,10 +335,10 @@ const LEVELS = [
     desc: "if, elif, else",
     icon: "bi-diagram-3",
     intro: {
-      source: "freeCodeCamp",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Conditions if / elif / else"
-  },
+      source: "Bro Code",
+      videoId: "FvMPfrgGeKs",
+      title: "if / elif / else en Python"
+    },
     reward: { id:'if1', icon:'bi-signpost', name:'Panneau direction', cost:0 },
     questions: [
       {
@@ -391,10 +390,10 @@ const LEVELS = [
     desc: "Itérer avec range() et listes",
     icon: "bi-8-circle",
     intro: {
-      source: "freeCodeCamp",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Boucles for"
-  },
+      source: "Dave Gray",
+      videoId: "23vCap6iYSs",
+      title: "Boucles for en Python"
+    },
     reward: { id:'for1', icon:'bi-arrow-repeat', name:'Boucle', cost:0 },
     questions: [
       {
@@ -446,10 +445,10 @@ const LEVELS = [
     desc: "Boucler tant que condition est vraie",
     icon: "bi-9-circle",
     intro: {
-      source: "freeCodeCamp",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Boucles while"
-  },
+      source: "Apprendre Python (FR)",
+      videoId: "zqHY8kFUzVE",
+      title: "Boucles while en Python"
+    },
     reward: { id:'while1', icon:'bi-hourglass', name:'Sablier', cost:0 },
     questions: [
       {
@@ -501,10 +500,10 @@ const LEVELS = [
     desc: "Créer et accéder aux éléments",
     icon: "bi-list-ul",
     intro: {
-      source: "freeCodeCamp",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Listes"
-  },
+      source: "Dave Gray",
+      videoId: "KWKWswDfAb0",
+      title: "Listes Python"
+    },
     reward: { id:'list1', icon:'bi-collection', name:'Collection', cost:0 },
     questions: [
       {
@@ -556,10 +555,10 @@ const LEVELS = [
     desc: "Slicing, min, max, sum",
     icon: "bi-scissors",
     intro: {
-      source: "freeCodeCamp",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Opérations sur les listes"
-  },
+      source: "Dave Gray",
+      videoId: "KWKWswDfAb0",
+      title: "Opérations sur les listes"
+    },
     reward: { id:'slice1', icon:'bi-diagram-2', name:'Tranche', cost:0 },
     questions: [
       {
@@ -611,10 +610,10 @@ const LEVELS = [
     desc: "Clés et valeurs",
     icon: "bi-key",
     intro: {
-      source: "freeCodeCamp",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Dictionnaires"
-  },
+      source: "Bro Code",
+      videoId: "bE6mSBNp4YU",
+      title: "Dictionnaires Python"
+    },
     reward: { id:'dict1', icon:'bi-bookmark', name:'Dictionnaire', cost:0 },
     questions: [
       {
@@ -666,10 +665,10 @@ const LEVELS = [
     desc: "Définir et appeler des fonctions",
     icon: "bi-lightning",
     intro: {
-      source: "CS50",
-    videoUrl: "https://www.youtube.com/embed/nLRL_NcnK-4",
-    title: "Fonctions Python"
-  },
+      source: "Pretty Printed",
+      videoId: "WnCBW_Im2UU",
+      title: "Fonctions Python"
+    },
     reward: { id:'func1', icon:'bi-gear', name:'Fonction', cost:0 },
     questions: [
       {
@@ -721,10 +720,10 @@ const LEVELS = [
     desc: "Méthodes et opérations sur strings",
     icon: "bi-chat-left-text",
     intro: {
-      source: "freeCodeCamp",
-    videoUrl: "https://www.youtube.com/embed/kqtD5dpn9C8",
-    title: "Chaînes de caractères"
-  },
+      source: "Corey Schafer",
+      videoId: "nghuHvKLhJA",
+      title: "Méthodes sur les chaînes Python"
+    },
     reward: { id:'str1', icon:'bi-type', name:'Texte', cost:0 },
     questions: [
       {
@@ -764,7 +763,7 @@ const LEVELS = [
         question: "Résultat ?",
         answers: ["'hello world'", "['hello', 'world']", "['hello world']", "Erreur"],
         correct: 1,
-        explanation: "Parfait ! .split() coupe la chaîne par les espaces et retourne une liste. 'hello world' → ['hello', 'world'].",
+        explanation: "Parfait ! .split() coupe la chaîne par les espaces et retourne une liste.",
         wrongExplanation: ".split() découpe le texte. Par défaut, il coupe par les espaces."
       }
     ]
@@ -776,10 +775,10 @@ const LEVELS = [
     desc: "Lire et écrire dans des fichiers",
     icon: "bi-file-text",
     intro: {
-      source: "CS50",
-    videoUrl: "https://www.youtube.com/embed/nLRL_NcnK-4",
-    title: "Manipulation des fichiers"
-  },
+      source: "Python Les boucles (FR)",
+      videoId: "Vg4ddGHznv0",
+      title: "Manipulation des fichiers Python"
+    },
     reward: { id:'file1', icon:'bi-folder', name:'Dossier', cost:0 },
     questions: [
       {

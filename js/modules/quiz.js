@@ -18,7 +18,8 @@ function showIntro(){
 function startQuiz(){
   currentQuestionIndex = 0;
   answered = false;
-  answersHistory = [];
+  if (!allAnswersHistory[currentLevelIndex])
+    allAnswersHistory[currentLevelIndex] = [];
   loadQuestion();
   showScreen('screen-quiz');
 }
@@ -68,14 +69,14 @@ function updateNavigationButtons(){
   
   // Afficher "Terminer le niveau" si on est à la dernière question ET qu'elle a été répondues
   const isLastQuestion = currentQuestionIndex === level.questions.length - 1;
-  const isAnswered = answersHistory[currentQuestionIndex] !== undefined;
+  const isAnswered = (allAnswersHistory[currentLevelIndex] ??= [])[currentQuestionIndex] !== undefined;
   if(completeBtn) completeBtn.style.display = (isLastQuestion && isAnswered) ? 'flex' : 'none';
 }
 
 function goToPreviousQuestion(){
   if(currentQuestionIndex > 0){
     currentQuestionIndex--;
-    answered = answersHistory[currentQuestionIndex] !== undefined;
+    answered = (allAnswersHistory[currentLevelIndex] ??= [])[currentQuestionIndex] !== undefined;
     
     if(answered){
       // Question déjà répondues : afficher la réponse
@@ -91,7 +92,7 @@ function goToNextQuestion(){
   const level = LEVELS[currentLevelIndex];
   if(currentQuestionIndex < level.questions.length - 1){
     currentQuestionIndex++;
-    answered = answersHistory[currentQuestionIndex] !== undefined;
+    answered = (allAnswersHistory[currentLevelIndex] ??= [])[currentQuestionIndex] !== undefined;
     
     if(answered){
       // Question déjà répondues : afficher la réponse
@@ -106,7 +107,7 @@ function goToNextQuestion(){
 function loadAnsweredQuestion(){
   const level = LEVELS[currentLevelIndex];
   const q = level.questions[currentQuestionIndex];
-  const history = answersHistory[currentQuestionIndex];
+  const history = (allAnswersHistory[currentLevelIndex] ??= [])[currentQuestionIndex];
   answered = true;
 
   document.getElementById('quiz-title').textContent = level.name;
@@ -162,7 +163,7 @@ function checkAnswer(i, btn, q){
     updatePoints();
     
     // Sauvegarder dans l'historique
-    answersHistory[currentQuestionIndex] = {
+    (allAnswersHistory[currentLevelIndex] ??= [])[currentQuestionIndex] = {
       selectedIndex: i,
       isCorrect: true
     };
@@ -186,7 +187,7 @@ function checkAnswer(i, btn, q){
     correctAnswersStreak = 0;
     
     // Sauvegarder dans l'historique
-    answersHistory[currentQuestionIndex] = {
+    (allAnswersHistory[currentLevelIndex] ??= [])[currentQuestionIndex] = {
       selectedIndex: i,
       isCorrect: false
     };

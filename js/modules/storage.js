@@ -1,6 +1,6 @@
 function saveGame() {
   const data = {
-    points, currentLevelIndex, unlockedLevels, badges: BADGES, upgrades: UPGRADES, userProfile, questionCount, isDarkMode
+    points, currentLevelIndex, allAnswersHistory, unlockedLevels, badges: BADGES, upgrades: UPGRADES, userProfile, questionCount, isDarkMode
   };
   localStorage.setItem('pixelhome-save', JSON.stringify(data));
 }
@@ -18,6 +18,7 @@ function loadGame() {
   try {
     const data = JSON.parse(saved);
     points = data.points || 0;
+    allAnswersHistory = data.allAnswersHistory || {};
     currentLevelIndex = data.currentLevelIndex || 0;
     unlockedLevels = data.unlockedLevels || 1;
     questionCount = data.questionCount || 0;

@@ -46,7 +46,7 @@
   </div>
 </div>
 
-<!-- DÉFI -->
+<!-- DEFI -->
 <div id="screen-quiz" class="screen" style="display:none;">
   <button class="back-btn" data-target="screen-map"><i class="bi bi-arrow-left"></i> Carte des niveaux</button>
 
@@ -130,13 +130,18 @@
   </div>
 </div>
 
-<!-- MODAL: Choix pour niveau terminé -->
+<!-- Choix pour niveau terminé -->
 <div id="modal-level-choice" class="modal" style="display:none;">
   <div class="modal-content">
     <h3>Que voulez-vous faire ?</h3>
     <p id="modal-level-name"></p>
     <div class="modal-buttons">
-      <button class="modal-btn modal-primary" onclick="viewPreviousAnswers()">
+      <!-- Bouton "Continuer" : visible seulement pour niveau en cours -->
+      <button id="modal-continue-btn" class="modal-btn modal-primary" onclick="continueLevel()" style="display:none;">
+        <i class="bi bi-play"></i> Continuer
+      </button>
+      <!-- Bouton "Voir mes réponses" : visible seulement pour niveau terminé -->
+      <button id="modal-view-btn" class="modal-btn modal-primary" onclick="viewPreviousAnswers()">
         <i class="bi bi-eye"></i> Voir mes réponses
       </button>
       <button class="modal-btn modal-secondary" onclick="restartLevel()">
@@ -147,6 +152,7 @@
       </button>
     </div>
   </div>
+</div>>
 </div>
 
 <!-- MODAL: Confirmation reset -->
